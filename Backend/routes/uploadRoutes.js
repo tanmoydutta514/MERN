@@ -8,7 +8,9 @@ import {
     uploadProfileImage,
     getMyProfileImage,
     getAllUploads,
-    deleteMyProfileImage
+    deleteMyProfileImage,
+    getMyUploads,
+    deleteUploadById
 } from "../controllers/uploadController.js";
 
 const router = express.Router();
@@ -28,6 +30,13 @@ router.get(
     getMyProfileImage
 );
 
+// Get logged-in user's uploads
+router.get(
+    "/my-uploads",
+    protect,
+    getMyUploads
+);
+
 // Get all uploads (Admin only)
 router.get(
     "/",
@@ -41,6 +50,13 @@ router.delete(
     "/my-image",
     protect,
     deleteMyProfileImage
+);
+
+// Delete upload by ID (Admin only)
+router.delete(
+    "/:id", 
+    protect, 
+    deleteUploadById
 );
 
 export default router;

@@ -7,7 +7,7 @@ const uploadSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: true,
-            unique: true
+            // unique: true //this will ensure that each user can only have one profile image
         },
 
         originalName: {
