@@ -14,6 +14,9 @@ import rateLimiter from "./middleware/rateLimiter.js";
 import logger from "./middleware/logger.js";
 import authRoutes from "./routes/authRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
+import courseRoutes from "./routes/courseRoutes.js";
+import enrollmentRoutes from "./routes/enrollmentRoutes.js";
+import roleRoutes from "./routes/roleRoutes.js";
 
 dotenv.config();
 
@@ -40,6 +43,11 @@ app.use("/api/auth", authRoutes);
 
 app.use("/uploads", express.static(path.resolve("uploads")));
 app.use("/api/uploads", uploadRoutes);
+
+app.use("/api/courses", courseRoutes);
+app.use("/api/enrollments", enrollmentRoutes);
+
+app.use("/api/roles", roleRoutes);
 
 // Register after all routes
 app.use(notFound);
